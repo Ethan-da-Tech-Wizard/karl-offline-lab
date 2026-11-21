@@ -14,12 +14,15 @@ os.environ.setdefault("HF_HUB_OFFLINE", "1")
 os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
 os.environ.setdefault("HF_DATASETS_OFFLINE", "1")
 
-from PyQt6.QtWidgets import QApplication
+try:
+    from PyQt6.QtWidgets import QApplication
 
-# Set offscreen platform plugin to run PyQt tests headlessly in all environments
-if "QT_QPA_PLATFORM" not in os.environ:
-    os.environ["QT_QPA_PLATFORM"] = "offscreen"
+    # Set offscreen platform plugin to run PyQt tests headlessly in all environments
+    if "QT_QPA_PLATFORM" not in os.environ:
+        os.environ["QT_QPA_PLATFORM"] = "offscreen"
 
-# Initialize a global QApplication instance before any test modules are imported
-if QApplication.instance() is None:
-    _global_test_app = QApplication(sys.argv)
+    # Initialize a global QApplication instance before any test modules are imported
+    if QApplication.instance() is None:
+        _global_test_app = QApplication(sys.argv)
+except ImportError:
+    _global_test_app = None
