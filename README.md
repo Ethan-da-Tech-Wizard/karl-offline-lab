@@ -136,6 +136,12 @@ The test suite exercises cognitive parsing, interaction loops, token trace persi
 python -m pytest tests/ -q
 ```
 
+## Verified Real Run
+
+Real startup diagnostics (`python3 main.py --diagnose`), non-GUI subsystem smoke tests (`python3 smoke_test.py`), and the offline pytest suite (`736 passed`, 0 failed):
+
+![karl-offline-lab — Real Test & CLI Verification](docs/assets/verified-run.png)
+
 ---
 
 ## Engineering Standards & Magi Bible
