@@ -315,7 +315,7 @@
     "test": "node src/tests/run.js"
   },
   "devDependencies": {
-    "eslint": "^8.57.0"
+    "eslint": "^10.16.0"
   },
   "dependencies": {
     "ws": "^8.21.0"
